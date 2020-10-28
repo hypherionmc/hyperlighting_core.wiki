@@ -24,7 +24,6 @@ Now add a method similar to the following to your class:
 
 ```java
 @ColoredLightEvent
-@ColoredLightEvent
     public Light produceLight(Entity entity) {
         return Light.builder().pos(APIUtils.entityPos(entity)).color(1.0f, 1.0f, 1.0f, 1.0f).radius(14).build();
     }
