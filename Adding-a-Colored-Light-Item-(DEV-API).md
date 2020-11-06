@@ -1,35 +1,67 @@
-## Adding a Colored Lighting Item
+## Adding a Colored Light Item
 
-Adding an item that produces colored lighting is really easy.
+Adding an Item that produces colored lighting is also really easy.
 
-Add the following to the top of your Item Class file:
+You can register the item in a dedicated class file like `ColoredLightRegistrationHandler` or from within your item constructors. The guide below contains an example for both.
 
-`@ColoredLightItem`.
 
-So for example, your class will look like this:
+### Using a dedicated class
+
+Create a file inside your mod that you can call anything you want. 
+
+Add something similar to the code below:
 
 ```java
 package my.package.name;
 
 import blah.blah.blah;
 
-@ColoredLightItem
-public class MyColoredLightItem extends Item {
+public class ColoredLightRegistrationHandler {
 
+   public static void initRegistries() {
 
+        // Colored Light Items
+        if (ModList.get().isLoaded("hypcore")) {
+            ColoredLightManager.registerProvider(RegistryHandler.ITEM_NAME.get(), RegistryHandler.ITEM_NAME.get()::yourColoredLightEventName);
+        }
+   }
 }
 ```
 
-Now add a method similar to the following to your class:
+So explanation of the code. `RegistryHandler.ITEM_NAME.get()` gets the actual item class from your Registry handler. `RegistryHandler.ITEM_NAME.get()::yourColoredLightEvent` refers to the actual method inside your item class that handles the colored lighting. Remember to call `initRegistries()` after your mod has been setup. Please note that this code is CLIENT SIDE ONLY!
+
+
+To register the item from inside the constructor, your code will look something like this:
 
 ```java
-@ColoredLightEvent
-    public Light produceLight(Entity entity) {
-        return Light.builder().pos(APIUtils.entityPos(entity)).color(1.0f, 1.0f, 1.0f, 1.0f).radius(14).build();
-    }
+package my.package.name;
+
+import blah.blah.blah;
+
+public class MyItem extends Item {
+
+   public MyItem() {
+
+        // Colored Light Items
+        if (ModList.get().isLoaded("hypcore")) {
+            ColoredLightManager.registerProvider(this, this::yourColoredLightEventName);
+        }
+   }
+}
 ```
 
-The code above produces a white Light with a radius of 14 (similar to the light reach of a torch). Your method can be called anything, as long as it contains the `@ColoredLightEvent` annotation. (APIUtils is part of the HLC API Package)
+Your Colored Light method will look something like this:
+
+```java
+
+public Light yourColoredLightEvent(Entity ent) {
+   return Light.builder().pos(APIUtils.entityPos(ent)).color(1.0f, 0f, 0f, 1.0f).radius(14).build();
+}
+```
+
+The code above produces a Red Light with a radius of 14 (similar to the light reach of a torch). Your method can be called anything, as long as it is passed correctly to the registration code. WARNING: DO NOT MAKE THIS METHOD STATIC!
+
+APIUtils is part of the HLC api package
 
 
 And that's it! It's as simple as that. Keep in mind that this mod is designed in such a way that it is optional, which mean, people can still use your mod without HLC installed.
