@@ -66,4 +66,7 @@ For blocks, your file needs to be called `blocks.json`. Below is a sample JSON f
 }
 ```
 
+
+Please note that in the case of a block being defined in multiple files (For example inside a mod and a resource pack), the last loaded one will be used.
+
 If you need any help with this setup, please message me on discord: [Hypherion's Mods and Packs](https://discord.gg/PdVnXf9)
