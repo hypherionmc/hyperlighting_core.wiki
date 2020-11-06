@@ -24,6 +24,6 @@ When finished, save your build.gradle file and refresh your gradle. This will do
 
 Once ready, proceed to one of the following guides:
 
-* Adding a colored light block
-* Adding a colored light item
-* Adding a colored light Tile Entity
+* [Adding a colored light block](https://github.com/hypherionmc/hyperlighting_core/wiki/Adding-a-Colored-Light-Block-(DEV-API))
+* [Adding a colored light item](https://github.com/hypherionmc/hyperlighting_core/wiki/Adding-a-Colored-Light-Item-(DEV-API))
+* [Adding a colored light Tile Entity](https://github.com/hypherionmc/hyperlighting_core/wiki/Adding-a-Colored-Light-TileEntity-(DEV-API))
