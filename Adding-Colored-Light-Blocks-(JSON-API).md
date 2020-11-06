@@ -1,6 +1,27 @@
 HLC includes a JSON api that modpack makers/players can use to add their own colored lighting.
 
-They are added using JSON files. Once you use the mod for the first time, you will find a new folder called `coloredlights` inside your MC folder. Place your JSON files inside this folder. Once added, open up the ingame gui by pressing the keybind (INSERT by default) and hit Reload JSON lights. Also do this when making changes to your JSON files while ingame.
+They are added using JSON files. You can add them as part of a resource pack, inside a mod, or using the dedicated folder. Once you launch the game for the first time, you will find a folder called coloredlights inside your game directory. Here you can place the needed JSON files.
+
+If you are doing this inside a resource pack, your setup will look something like this:
+
+```
+assets/hypcore/coloredlights
+
+OR
+
+assets/minecraft/coloredlights
+```
+
+You can then place your blocks.json file inside these folders.
+
+
+For mod devs, you simply add the following folders:
+
+```
+assets/modid/coloredlights
+```
+
+You can then place your blocks.json file inside the folder.
 
 For blocks, your file needs to be called `blocks.json`. Below is a sample JSON file with comments:
 
