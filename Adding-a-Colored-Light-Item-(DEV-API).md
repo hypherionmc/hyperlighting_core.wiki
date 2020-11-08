@@ -54,7 +54,7 @@ Your Colored Light method will look something like this:
 
 ```java
 
-public Light yourColoredLightEvent(Entity ent) {
+public Light yourColoredLightEvent(Entity ent, ItemStack stack) {
    return Light.builder().pos(APIUtils.entityPos(ent)).color(1.0f, 0f, 0f, 1.0f).radius(14).build();
 }
 ```
