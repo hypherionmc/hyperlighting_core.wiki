@@ -23,6 +23,8 @@ assets/modid/coloredlights
 
 You can then place your blocks.json file inside the folder.
 
+### **NOTE: When making changes, you can apply them without restarting the game. Simply press INSERT to open the HLC config GUI and press Reload JSON Lights**
+
 For blocks, your file needs to be called `blocks.json`. Below is a sample JSON file with comments:
 
 ```
