@@ -23,6 +23,8 @@ assets/modid/coloredlights
 
 You can then place your items.json file inside the folder.
 
+### **NOTE: When making changes, you can apply them without restarting the game. Simply press INSERT to open the HLC config GUI and press Reload JSON Lights**
+
 For items, your file needs to be called `items.json`. Below is a sample JSON file with comments:
 
 ```
